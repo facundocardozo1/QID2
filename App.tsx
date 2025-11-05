@@ -6,12 +6,14 @@ import { queryClient } from "./src/config/queryClient";
 import { useAllMercadonaProductsFlat } from "./src/hooks/useAllMercadonaProducts";
 
 function AppContent() {
-  const { refetch } = useAllMercadonaProductsFlat();
+  const { refetch, products } = useAllMercadonaProductsFlat();
 
   const handleRefetch = () => {
     console.log("Pressing...");
     refetch();
   };
+
+  console.log(JSON.stringify(products, null, 2));
 
   return (
     <View style={styles.container}>

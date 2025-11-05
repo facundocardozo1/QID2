@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getFirst10ProductsFromCategory } from "../utils/mercadona";
-import { MercadonaCategoryProduct } from "../types/mercadona/category";
+import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 
 export const useMercadonaProducts = (categoryId: string) => {
   return useQuery({

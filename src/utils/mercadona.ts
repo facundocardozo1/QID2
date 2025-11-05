@@ -1,14 +1,16 @@
 import { getMercadonaCategory } from "../endpoints/mercadona";
 import { MercadonaCategoryProduct } from "../types/mercadona/category";
+import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
+import { simplifyProducts } from "./productTransform";
 
 /**
- * Obtiene los primeros 10 productos de una categoría de Mercadona
+ * Obtiene los primeros 10 productos de una categoría de Mercadona en formato simplificado
  * @param categoryId - ID de la categoría
- * @returns Array con los primeros 10 productos de la categoría, o null si hay error
+ * @returns Array con los primeros 10 productos simplificados de la categoría, o null si hay error
  */
 export const getFirst10ProductsFromCategory = async (
   categoryId: string
-): Promise<MercadonaCategoryProduct[] | null> => {
+): Promise<SimplifiedProduct[] | null> => {
   try {
     // Obtener la categoría
     const category = await getMercadonaCategory(categoryId);
@@ -21,8 +23,9 @@ export const getFirst10ProductsFromCategory = async (
     if (category.categories) {
       for (const subcategory of category.categories) {
         if (subcategory.products && subcategory.products.length > 0) {
-          // Devolver los primeros 10 productos de la primera subcategoría encontrada
-          return subcategory.products.slice(0, 10);
+          // Obtener los primeros 10 productos y simplificarlos
+          const products = subcategory.products.slice(0, 10);
+          return simplifyProducts(products, categoryId);
         }
       }
     }

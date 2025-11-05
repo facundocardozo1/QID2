@@ -1,7 +1,7 @@
 import { useQueries } from "@tanstack/react-query";
 import { getFirst10ProductsFromCategory } from "../utils/mercadona";
 import { MERCADONA_CATEGORY_IDS } from "../constants";
-import { MercadonaCategoryProduct } from "../types/mercadona/category";
+import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 
 export const useAllMercadonaProducts = () => {
   return useQueries({
@@ -19,7 +19,7 @@ export const useAllMercadonaProducts = () => {
 export const useAllMercadonaProductsFlat = () => {
   const queries = useAllMercadonaProducts();
 
-  const allProducts: MercadonaCategoryProduct[] = [];
+  const allProducts: SimplifiedProduct[] = [];
   const isLoading = queries.some((query) => query.isLoading);
   const isFetching = queries.some((query) => query.isFetching);
   const hasError = queries.some((query) => query.error);
