@@ -17,7 +17,6 @@ export const simplifyProduct = (
     category: categoryId, // ID de la categoría por la cual se buscó
     unit_size: product.price_instructions.unit_size,
     unit_price: product.price_instructions.unit_price,
-    reference_format: product.price_instructions.reference_format,
     size_format: product.price_instructions.size_format,
     share_url: product.share_url,
   };
