@@ -1,12 +1,13 @@
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import React from "react";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 
 interface ProductProps {
   product: SimplifiedProduct;
+  onPress?: () => void;
 }
 
-const Product = ({ product }: ProductProps) => {
+const Product = ({ product, onPress }: ProductProps) => {
   const formatDate = (dateString: string): string => {
     try {
       const date = new Date(dateString);
@@ -39,8 +40,8 @@ const Product = ({ product }: ProductProps) => {
 
   const market = getMarket(product.source);
 
-  return (
-    <View style={styles.container}>
+  const content = (
+    <>
       <View style={styles.imageContainer}>
         {product.share_url ? (
           <Image
@@ -90,8 +91,22 @@ const Product = ({ product }: ProductProps) => {
           </Text>
         </View>
       </View>
-    </View>
+    </>
   );
+
+  if (onPress) {
+    return (
+      <TouchableOpacity
+        style={styles.container}
+        onPress={onPress}
+        activeOpacity={0.7}
+      >
+        {content}
+      </TouchableOpacity>
+    );
+  }
+
+  return <View style={styles.container}>{content}</View>;
 };
 
 const styles = StyleSheet.create({
