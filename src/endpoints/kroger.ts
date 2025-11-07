@@ -45,7 +45,10 @@ export const getKrogerProducts = async (
     });
 
     // Simplificar los productos usando el término de búsqueda
-    const simplifiedProducts = simplifyKrogerProducts(filteredProducts, term);
+    const simplifiedProducts = await simplifyKrogerProducts(
+      filteredProducts,
+      term
+    );
 
     return simplifiedProducts;
   } catch (error: any) {
