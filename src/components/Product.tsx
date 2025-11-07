@@ -27,6 +27,18 @@ const Product = ({ product }: ProductProps) => {
     return isNaN(numPrice) ? price : `$${numPrice.toFixed(2)}`;
   };
 
+  const getMarket = (source: string): string => {
+    if (source.includes("kroger.com")) {
+      return "Kroger";
+    }
+    if (source.includes("mercadona.es")) {
+      return "Mercadona";
+    }
+    return "Unknown";
+  };
+
+  const market = getMarket(product.source);
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -45,7 +57,20 @@ const Product = ({ product }: ProductProps) => {
 
       <View style={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.category}>{product.category.toUpperCase()}</Text>
+          <View style={styles.badgesContainer}>
+            <Text style={styles.category}>
+              {product.category.toUpperCase()}
+            </Text>
+            <Text
+              style={[
+                styles.market,
+                market === "Mercadona" && styles.marketMercadona,
+                market === "Kroger" && styles.marketKroger,
+              ]}
+            >
+              {market}
+            </Text>
+          </View>
           <Text style={styles.price}>{formatPrice(product.unit_price)}</Text>
         </View>
 
@@ -114,6 +139,12 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     marginBottom: 8,
   },
+  badgesContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    flex: 1,
+    marginRight: 8,
+  },
   category: {
     fontSize: 11,
     fontWeight: "600",
@@ -123,6 +154,24 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 4,
     overflow: "hidden",
+    marginRight: 6,
+  },
+  market: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#2c3e50",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    overflow: "hidden",
+  },
+  marketMercadona: {
+    backgroundColor: "#d4edda",
+    color: "#155724",
+  },
+  marketKroger: {
+    backgroundColor: "#cce5ff",
+    color: "#004085",
   },
   price: {
     fontSize: 18,

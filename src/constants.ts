@@ -1,4 +1,13 @@
+import { Category } from "./types/category";
 import { Transformation } from "./types/transformation";
+
+export const CATEGORIES_MAP: Record<Category, string> = {
+  all: "Todos",
+  shampoo: "Shampoo",
+  water: "Water",
+  sugar: "Sugar",
+  wine: "Wine",
+};
 
 export const MERCADONA_SHAMPOO_CATEGORY_ID = "199";
 export const MERCADONA_AGUA_CATEGORY_ID = "156";
@@ -6,9 +15,9 @@ export const MERCADONA_AZUCAR_CATEGORY_ID = "89";
 export const MERCADONA_VINO_CATEGORY_ID = "169";
 export const MERCADONA_CATEGORY_MAP = {
   [Number(MERCADONA_SHAMPOO_CATEGORY_ID)]: "shampoo",
-  [Number(MERCADONA_AGUA_CATEGORY_ID)]: "agua",
-  [Number(MERCADONA_AZUCAR_CATEGORY_ID)]: "azucar",
-  [Number(MERCADONA_VINO_CATEGORY_ID)]: "vino",
+  [Number(MERCADONA_AGUA_CATEGORY_ID)]: "water",
+  [Number(MERCADONA_AZUCAR_CATEGORY_ID)]: "sugar",
+  [Number(MERCADONA_VINO_CATEGORY_ID)]: "wine",
 };
 
 // Array con todos los IDs de categorías
