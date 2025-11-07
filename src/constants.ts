@@ -1,3 +1,5 @@
+import { Transformation } from "./types/transformation";
+
 export const MERCADONA_SHAMPOO_CATEGORY_ID = "199";
 export const MERCADONA_AGUA_CATEGORY_ID = "156";
 export const MERCADONA_AZUCAR_CATEGORY_ID = "89";
@@ -30,5 +32,7 @@ export const KROGER_SEARCH_TERMS = [
   KROGER_SHAMPOO_TERM,
 ];
 
-const KROGER_SIZE_FORMAT = ["fl oz", "gallon", "l", "lb", "ml", "oz"];
-const MERCADONA_SIZE_FORMAT = ["l", "kg"];
+export const UNIT_TRANSFORMATION: Transformation = {
+  id: "unit_transformation",
+  value: 0.8,
+};

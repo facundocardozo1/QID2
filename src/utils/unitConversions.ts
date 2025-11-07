@@ -1,5 +1,5 @@
-const unitToKg = ["lb", "oz"];
-const unitToLiters = ["fl oz", "gallon", "ml"];
+export const unitToKg = ["lb", "oz"];
+export const unitToLiters = ["fl oz", "gallon", "ml"];
 
 export const convertToLiters = (
   value: number,

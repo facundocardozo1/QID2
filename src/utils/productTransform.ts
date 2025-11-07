@@ -1,7 +1,8 @@
 import { MercadonaCategoryProduct } from "../types/mercadona/category";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 import { KrogerProduct } from "../types/kroger/product";
-import { MERCADONA_CATEGORY_MAP } from "../constants";
+import { MERCADONA_CATEGORY_MAP, UNIT_TRANSFORMATION } from "../constants";
+import { unitToKg, unitToLiters } from "./unitConversions";
 
 /**
  * Transforma un producto de Mercadona a un formato simplificado
@@ -26,7 +27,8 @@ export const simplifyProduct = (
     share_url: product.share_url,
     fetch_date: new Date().toISOString(), // Fecha actual en formato ISO
     source: `https://tienda.mercadona.es/api/categories/${categoryId}/`, // URL del endpoint
-    confianza: 1,
+    trust: 1,
+    transforms: [],
   };
 };
 
@@ -131,6 +133,24 @@ export const simplifyKrogerProduct = (
   const unitPrice = firstItem?.price?.regular?.toString() || "0";
   const shareUrl = firstImageSize?.url || "";
 
+  // Inicializar transforms y trust
+  const transforms: SimplifiedProduct["transforms"] = [];
+  let trust = 1;
+
+  // Si la unidad está en unitToKg o unitToLiters, agregar la transformación
+  if (unitToKg.includes(sizeFormat) || unitToLiters.includes(sizeFormat)) {
+    transforms.push({
+      transformId: UNIT_TRANSFORMATION.id,
+      transformValue: UNIT_TRANSFORMATION.value,
+    });
+  }
+
+  // Multiplicar trust por cada valor de transformación en el arreglo
+  trust = transforms.reduce(
+    (acc, transform) => acc * transform.transformValue,
+    trust
+  );
+
   return {
     id: product.productId,
     display_name: product.description || product.receiptDescription || "",
@@ -141,7 +161,8 @@ export const simplifyKrogerProduct = (
     share_url: shareUrl,
     fetch_date: new Date().toISOString(), // Fecha actual en formato ISO
     source: `https://api.kroger.com/v1/products?filter.term=${searchTerm}&filter.locationId=01400376`, // URL del endpoint
-    confianza: 1,
+    trust,
+    transforms,
   };
 };
 
