@@ -3,10 +3,10 @@ export const MERCADONA_AGUA_CATEGORY_ID = "156";
 export const MERCADONA_AZUCAR_CATEGORY_ID = "89";
 export const MERCADONA_VINO_CATEGORY_ID = "169";
 export const MERCADONA_CATEGORY_MAP = {
-  [MERCADONA_SHAMPOO_CATEGORY_ID]: "shampoo",
-  [MERCADONA_AGUA_CATEGORY_ID]: "agua",
-  [MERCADONA_AZUCAR_CATEGORY_ID]: "azucar",
-  [MERCADONA_VINO_CATEGORY_ID]: "vino",
+  [Number(MERCADONA_SHAMPOO_CATEGORY_ID)]: "shampoo",
+  [Number(MERCADONA_AGUA_CATEGORY_ID)]: "agua",
+  [Number(MERCADONA_AZUCAR_CATEGORY_ID)]: "azucar",
+  [Number(MERCADONA_VINO_CATEGORY_ID)]: "vino",
 };
 
 // Array con todos los IDs de categorías

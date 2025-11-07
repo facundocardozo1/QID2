@@ -13,10 +13,8 @@ export const simplifyProduct = (
   product: MercadonaCategoryProduct,
   categoryId: string
 ): SimplifiedProduct => {
-  // Obtener el string mapeado de la categoría o usar el ID si no existe en el mapa
-  const categoryString =
-    MERCADONA_CATEGORY_MAP[categoryId as keyof typeof MERCADONA_CATEGORY_MAP] ||
-    categoryId;
+  const categoryNumber = parseInt(categoryId);
+  const categoryString = MERCADONA_CATEGORY_MAP[categoryNumber];
 
   return {
     id: product.id,

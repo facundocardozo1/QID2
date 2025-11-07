@@ -6,7 +6,7 @@ import { MercadonaCategoryProduct } from "./category";
 export interface SimplifiedProduct {
   id: string;
   display_name: string;
-  category: string; // ID de la categoría por la cual se buscó en el endpoint
+  category: string; // Nombre de la categoría del producto
   unit_size: number;
   unit_price: string;
   size_format: string;
