@@ -73,11 +73,14 @@ const extractSizeNumber = (size: string): number => {
  * - "6 bottles / 33.8 fl oz" -> "fl oz"
  * - "4 cans / 12 fl oz" -> "fl oz"
  * - "4 ct / 7.5 fl oz" -> "fl oz"
+ * - "16.9 fl. oz." -> "fl oz" (normaliza a "fl oz")
  * @param size - String con tamaño y unidad
- * @returns Unidad extraída o string vacío si no se encuentra
+ * @returns Unidad extraída y normalizada o string vacío si no se encuentra
  */
 const extractSizeUnit = (size: string): string => {
   if (!size) return "";
+
+  let unit = "";
 
   // Si hay un "/", buscar la unidad después del "/" (toma la unidad del tamaño total)
   if (size.includes("/")) {
@@ -86,12 +89,19 @@ const extractSizeUnit = (size: string): string => {
     const afterSlash = parts[parts.length - 1].trim();
     // Buscar todo después del número (la unidad)
     const match = afterSlash.match(/^\d+\.?\d*\s+(.+)$/);
-    return match ? match[1].trim() : "";
+    unit = match ? match[1].trim() : "";
+  } else {
+    // Caso normal: buscar todo después del número y espacio
+    const match = size.match(/^\d+\.?\d*\s+(.+)$/);
+    unit = match ? match[1].trim() : "";
   }
 
-  // Caso normal: buscar todo después del número y espacio
-  const match = size.match(/^\d+\.?\d*\s+(.+)$/);
-  return match ? match[1].trim() : "";
+  // Normalizar "fl. oz." a "fl oz"
+  if (unit === "fl. oz." || unit === "fl.oz.") {
+    return "fl oz";
+  }
+
+  return unit;
 };
 
 /**

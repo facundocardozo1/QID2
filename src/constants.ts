@@ -23,3 +23,6 @@ export const KROGER_SEARCH_TERMS = [
   KROGER_WINE_TERM,
   KROGER_SHAMPOO_TERM,
 ];
+
+const KROGER_SIZE_FORMAT = ["fl oz", "gallon", "l", "lb", "ml", "oz"];
+const MERCADONA_SIZE_FORMAT = ["l", "kg"];
