@@ -7,37 +7,150 @@ interface ProductProps {
 }
 
 const Product = ({ product }: ProductProps) => {
+  const formatDate = (dateString: string): string => {
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString("es-ES", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return dateString;
+    }
+  };
+
+  const formatPrice = (price: string): string => {
+    const numPrice = parseFloat(price);
+    return isNaN(numPrice) ? price : `$${numPrice.toFixed(2)}`;
+  };
+
   return (
-    <View>
-      <Text>{product.display_name}</Text>
-      {product.share_url ? (
-        <Image
-          source={{ uri: product.share_url }}
-          style={styles.image}
-          resizeMode="contain"
-        />
-      ) : (
-        <View style={[styles.image, styles.placeholder]}>
-          <Text>No image</Text>
+    <View style={styles.container}>
+      <View style={styles.imageContainer}>
+        {product.share_url ? (
+          <Image
+            source={{ uri: product.share_url }}
+            style={styles.image}
+            resizeMode="contain"
+          />
+        ) : (
+          <View style={[styles.image, styles.placeholder]}>
+            <Text style={styles.placeholderText}>Sin imagen</Text>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.category}>{product.category.toUpperCase()}</Text>
+          <Text style={styles.price}>{formatPrice(product.unit_price)}</Text>
         </View>
-      )}
-      <Text>{product.unit_price}</Text>
-      <Text>{product.unit_size}</Text>
-      <Text>{product.size_format}</Text>
-      <Text>{product.category}</Text>
+
+        <Text style={styles.name} numberOfLines={2}>
+          {product.display_name}
+        </Text>
+
+        <View style={styles.sizeContainer}>
+          <Text style={styles.size}>
+            {product.unit_size} {product.size_format.toUpperCase()}
+          </Text>
+        </View>
+
+        <View style={styles.footer}>
+          <Text style={styles.date}>
+            Actualizado: {formatDate(product.fetch_date)}
+          </Text>
+        </View>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#ffffff",
+    borderRadius: 12,
+    marginHorizontal: 16,
+    marginVertical: 8,
+    padding: 12,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    flexDirection: "row",
+  },
+  imageContainer: {
+    marginRight: 12,
+  },
   image: {
     width: 100,
     height: 100,
+    borderRadius: 8,
+    backgroundColor: "#f5f5f5",
   },
   placeholder: {
     backgroundColor: "#e0e0e0",
     justifyContent: "center",
     alignItems: "center",
+  },
+  placeholderText: {
+    color: "#999",
+    fontSize: 12,
+  },
+  content: {
+    flex: 1,
+    justifyContent: "space-between",
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: 8,
+  },
+  category: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#666",
+    backgroundColor: "#f0f0f0",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    overflow: "hidden",
+  },
+  price: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#2c3e50",
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#1a1a1a",
+    marginBottom: 8,
+    lineHeight: 22,
+  },
+  sizeContainer: {
+    marginBottom: 8,
+  },
+  size: {
+    fontSize: 14,
+    color: "#666",
+    fontWeight: "500",
+  },
+  footer: {
+    marginTop: 4,
+  },
+  date: {
+    fontSize: 11,
+    color: "#999",
+    fontStyle: "italic",
   },
 });
 
