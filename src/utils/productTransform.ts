@@ -5,8 +5,15 @@ import {
   MERCADONA_CATEGORY_MAP,
   UNIT_TRANSFORMATION,
   PRICE_TRANSFORMATION,
+  NAME_TRANSFORMATION,
+  KROGER_PRODUCTS_TRANSLATION,
 } from "../constants";
-import { unitToKg, unitToLiters } from "./unitConversions";
+import {
+  unitToKg,
+  unitToLiters,
+  convertToLiters,
+  convertToKg,
+} from "./unitConversions";
 
 const KROGER_IMAGE_HEADERS = {
   "User-Agent":
@@ -104,6 +111,10 @@ const extractSizeUnit = (size: string): string => {
     return "fl oz";
   }
 
+  if (unit === "gal") {
+    return "gallon";
+  }
+
   return unit;
 };
 
@@ -149,8 +160,8 @@ export const simplifyKrogerProduct = async (
   const firstImageSize = firstImage?.sizes?.[0];
 
   const sizeString = firstItem?.size || "";
-  const unitSize = extractSizeNumber(sizeString);
-  const sizeFormat = extractSizeUnit(sizeString);
+  let unitSize = extractSizeNumber(sizeString);
+  let sizeFormat = extractSizeUnit(sizeString);
   const unitPrice = firstItem?.price?.regular?.toString() || "0";
   const originalShareUrl = firstImageSize?.url || "";
 
@@ -158,18 +169,41 @@ export const simplifyKrogerProduct = async (
 
   const transforms: SimplifiedProduct["transforms"] = [];
 
-  if (unitToKg.includes(sizeFormat) || unitToLiters.includes(sizeFormat)) {
+  if (unitToLiters.includes(sizeFormat)) {
+    unitSize = convertToLiters(
+      unitSize,
+      sizeFormat as "fl oz" | "gallon" | "ml"
+    );
+    sizeFormat = "l";
+    transforms.push({
+      transformId: UNIT_TRANSFORMATION.id,
+      transformValue: UNIT_TRANSFORMATION.value,
+    });
+  } else if (unitToKg.includes(sizeFormat)) {
+    unitSize = convertToKg(unitSize, sizeFormat as "lb" | "oz");
+    sizeFormat = "kg";
     transforms.push({
       transformId: UNIT_TRANSFORMATION.id,
       transformValue: UNIT_TRANSFORMATION.value,
     });
   }
 
+  const translatedName = KROGER_PRODUCTS_TRANSLATION[product.productId];
+  if (translatedName) {
+    transforms.push({
+      transformId: NAME_TRANSFORMATION.id,
+      transformValue: NAME_TRANSFORMATION.value,
+    });
+  }
+
   const trust = calculateTrust(transforms);
+
+  const displayName =
+    translatedName || product.description || product.receiptDescription || "";
 
   return {
     id: product.productId,
-    display_name: product.description || product.receiptDescription || "",
+    display_name: displayName,
     category: searchTerm,
     unit_size: unitSize,
     unit_price: unitPrice,
