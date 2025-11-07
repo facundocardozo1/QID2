@@ -11,4 +11,6 @@ export interface SimplifiedProduct {
   unit_price: string;
   size_format: string;
   share_url: string;
+  fetch_date: string; // Fecha en formato ISO cuando se obtuvieron los datos
+  source: string; // URL del endpoint de donde provienen los datos
 }

@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { getKrogerProducts } from "../endpoints/kroger";
+import { getKrogerProducts, getKrogerToken } from "../endpoints/kroger";
 import { KROGER_SEARCH_TERMS } from "../constants";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 
@@ -7,7 +7,13 @@ export const useAllKrogerProducts = () => {
   return useQueries({
     queries: KROGER_SEARCH_TERMS.map((term) => ({
       queryKey: ["krogerProducts", term],
-      queryFn: () => getKrogerProducts(term),
+      queryFn: async () => {
+        const token = await getKrogerToken();
+        if (!token) {
+          throw new Error("No se pudo obtener el token de Kroger");
+        }
+        return getKrogerProducts(term, token);
+      },
       enabled: false, // No ejecutar automáticamente, solo manualmente con refetch
       staleTime: 1000 * 60 * 10, // 10 minutos
       gcTime: 1000 * 60 * 60 * 24, // 24 horas
