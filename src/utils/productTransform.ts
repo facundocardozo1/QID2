@@ -26,6 +26,7 @@ export const simplifyProduct = (
     share_url: product.share_url,
     fetch_date: new Date().toISOString(), // Fecha actual en formato ISO
     source: `https://tienda.mercadona.es/api/categories/${categoryId}/`, // URL del endpoint
+    confianza: 1,
   };
 };
 
@@ -140,6 +141,7 @@ export const simplifyKrogerProduct = (
     share_url: shareUrl,
     fetch_date: new Date().toISOString(), // Fecha actual en formato ISO
     source: `https://api.kroger.com/v1/products?filter.term=${searchTerm}&filter.locationId=01400376`, // URL del endpoint
+    confianza: 1,
   };
 };
 

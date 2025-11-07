@@ -13,4 +13,5 @@ export interface SimplifiedProduct {
   share_url: string;
   fetch_date: string; // Fecha en formato ISO cuando se obtuvieron los datos
   source: string; // URL del endpoint de donde provienen los datos
+  confianza: number;
 }
