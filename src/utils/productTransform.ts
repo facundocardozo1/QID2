@@ -1,6 +1,7 @@
 import { MercadonaCategoryProduct } from "../types/mercadona/category";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 import { KrogerProduct } from "../types/kroger/product";
+import { MERCADONA_CATEGORY_MAP } from "../constants";
 
 /**
  * Transforma un producto de Mercadona a un formato simplificado
@@ -12,10 +13,15 @@ export const simplifyProduct = (
   product: MercadonaCategoryProduct,
   categoryId: string
 ): SimplifiedProduct => {
+  // Obtener el string mapeado de la categoría o usar el ID si no existe en el mapa
+  const categoryString =
+    MERCADONA_CATEGORY_MAP[categoryId as keyof typeof MERCADONA_CATEGORY_MAP] ||
+    categoryId;
+
   return {
     id: product.id,
     display_name: product.display_name,
-    category: categoryId, // ID de la categoría por la cual se buscó
+    category: categoryString, // String mapeado de la categoría o ID si no existe en el mapa
     unit_size: product.price_instructions.unit_size,
     unit_price: product.price_instructions.unit_price,
     size_format: product.price_instructions.size_format,
