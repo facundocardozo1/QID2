@@ -1,5 +1,6 @@
 import { MercadonaCategoryProduct } from "../types/mercadona/category";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
+import { KrogerProduct } from "../types/kroger/product";
 
 /**
  * Transforma un producto de Mercadona a un formato simplificado
@@ -33,4 +34,106 @@ export const simplifyProducts = (
   categoryId: string
 ): SimplifiedProduct[] => {
   return products.map((product) => simplifyProduct(product, categoryId));
+};
+
+/**
+ * Extrae el número de un string de tamaño
+ * Maneja casos como:
+ * - "16 fl oz" -> 16
+ * - "1 gal" -> 1
+ * - "6 bottles / 33.8 fl oz" -> 33.8
+ * - "4 cans / 12 fl oz" -> 12
+ * - "4 ct / 7.5 fl oz" -> 7.5
+ * @param size - String con tamaño y unidad
+ * @returns Número extraído o 0 si no se encuentra
+ */
+const extractSizeNumber = (size: string): number => {
+  if (!size) return 0;
+
+  // Si hay un "/", buscar el número después del "/" (toma el tamaño total)
+  if (size.includes("/")) {
+    const parts = size.split("/");
+    // Tomar la última parte después del "/" y limpiar espacios
+    const afterSlash = parts[parts.length - 1].trim();
+    // Buscar el primer número (puede ser decimal)
+    const match = afterSlash.match(/^(\d+\.?\d*)/);
+    return match ? parseFloat(match[1]) : 0;
+  }
+
+  // Caso normal: buscar el primer número al inicio
+  const match = size.match(/^(\d+\.?\d*)/);
+  return match ? parseFloat(match[1]) : 0;
+};
+
+/**
+ * Extrae la unidad de un string de tamaño
+ * Maneja casos como:
+ * - "16 fl oz" -> "fl oz"
+ * - "1 gal" -> "gal"
+ * - "6 bottles / 33.8 fl oz" -> "fl oz"
+ * - "4 cans / 12 fl oz" -> "fl oz"
+ * - "4 ct / 7.5 fl oz" -> "fl oz"
+ * @param size - String con tamaño y unidad
+ * @returns Unidad extraída o string vacío si no se encuentra
+ */
+const extractSizeUnit = (size: string): string => {
+  if (!size) return "";
+
+  // Si hay un "/", buscar la unidad después del "/" (toma la unidad del tamaño total)
+  if (size.includes("/")) {
+    const parts = size.split("/");
+    // Tomar la última parte después del "/" y limpiar espacios
+    const afterSlash = parts[parts.length - 1].trim();
+    // Buscar todo después del número (la unidad)
+    const match = afterSlash.match(/^\d+\.?\d*\s+(.+)$/);
+    return match ? match[1].trim() : "";
+  }
+
+  // Caso normal: buscar todo después del número y espacio
+  const match = size.match(/^\d+\.?\d*\s+(.+)$/);
+  return match ? match[1].trim() : "";
+};
+
+/**
+ * Transforma un producto de Kroger a un formato simplificado
+ * @param product - Producto completo de Kroger
+ * @param searchTerm - Término de búsqueda por el cual se buscó el producto
+ * @returns Producto simplificado con solo los campos especificados
+ */
+export const simplifyKrogerProduct = (
+  product: KrogerProduct,
+  searchTerm: string
+): SimplifiedProduct => {
+  const firstItem = product.items?.[0];
+  const firstImage = product.images?.[0];
+  const firstImageSize = firstImage?.sizes?.[0];
+
+  const sizeString = firstItem?.size || "";
+  const unitSize = extractSizeNumber(sizeString);
+  const sizeFormat = extractSizeUnit(sizeString);
+  const unitPrice = firstItem?.price?.regular?.toString() || "0";
+  const shareUrl = firstImageSize?.url || "";
+
+  return {
+    id: product.productId,
+    display_name: product.description || product.receiptDescription || "",
+    category: searchTerm, // Término de búsqueda por el cual se buscó
+    unit_size: unitSize,
+    unit_price: unitPrice,
+    size_format: sizeFormat,
+    share_url: shareUrl,
+  };
+};
+
+/**
+ * Transforma un array de productos de Kroger a formato simplificado
+ * @param products - Array de productos completos de Kroger
+ * @param searchTerm - Término de búsqueda por el cual se buscaron los productos
+ * @returns Array de productos simplificados
+ */
+export const simplifyKrogerProducts = (
+  products: KrogerProduct[],
+  searchTerm: string
+): SimplifiedProduct[] => {
+  return products.map((product) => simplifyKrogerProduct(product, searchTerm));
 };

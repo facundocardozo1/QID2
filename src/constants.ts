@@ -10,3 +10,16 @@ export const MERCADONA_CATEGORY_IDS = [
   MERCADONA_AZUCAR_CATEGORY_ID,
   MERCADONA_VINO_CATEGORY_ID,
 ];
+
+export const KROGER_SUGAR_TERM = "sugar";
+export const KROGER_WATER_TERM = "water";
+export const KROGER_WINE_TERM = "wine";
+export const KROGER_SHAMPOO_TERM = "shampoo";
+
+// Array con todos los términos de búsqueda de Kroger
+export const KROGER_SEARCH_TERMS = [
+  KROGER_SUGAR_TERM,
+  KROGER_WATER_TERM,
+  KROGER_WINE_TERM,
+  KROGER_SHAMPOO_TERM,
+];
