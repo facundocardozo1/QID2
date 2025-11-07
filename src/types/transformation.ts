@@ -1,4 +1,4 @@
-export type TransformationId = "unit_transformation";
+export type TransformationId = "unit_transformation" | "price_transformation";
 
 export interface Transformation {
   id: TransformationId;

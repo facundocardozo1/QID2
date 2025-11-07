@@ -32,3 +32,8 @@ export const convertUnit = (value: number, unit: string): number => {
   }
   return value;
 };
+
+export const convertUsdToEur = (value: number): number => {
+  // 1 USD = 1.15 EUR
+  return value * 1.15;
+};

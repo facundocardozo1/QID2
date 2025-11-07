@@ -36,3 +36,8 @@ export const UNIT_TRANSFORMATION: Transformation = {
   id: "unit_transformation",
   value: 0.8,
 };
+
+export const PRICE_TRANSFORMATION: Transformation = {
+  id: "price_transformation",
+  value: 0.5,
+};

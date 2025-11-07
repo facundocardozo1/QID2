@@ -1,7 +1,11 @@
 import { MercadonaCategoryProduct } from "../types/mercadona/category";
 import { SimplifiedProduct } from "../types/mercadona/simplifiedProduct";
 import { KrogerProduct } from "../types/kroger/product";
-import { MERCADONA_CATEGORY_MAP, UNIT_TRANSFORMATION } from "../constants";
+import {
+  MERCADONA_CATEGORY_MAP,
+  UNIT_TRANSFORMATION,
+  PRICE_TRANSFORMATION,
+} from "../constants";
 import { unitToKg, unitToLiters } from "./unitConversions";
 
 /**
@@ -17,6 +21,23 @@ export const simplifyProduct = (
   const categoryNumber = parseInt(categoryId);
   const categoryString = MERCADONA_CATEGORY_MAP[categoryNumber];
 
+  // Inicializar transforms y trust
+  const transforms: SimplifiedProduct["transforms"] = [];
+  let trust = 1;
+
+  // Agregar transformación de precio para productos de Mercadona
+  // (ya están en euros, pero agregamos la transformación con valor 1.15 para consistencia)
+  transforms.push({
+    transformId: PRICE_TRANSFORMATION.id,
+    transformValue: PRICE_TRANSFORMATION.value,
+  });
+
+  // Multiplicar trust por cada valor de transformación en el arreglo
+  trust = transforms.reduce(
+    (acc, transform) => acc * transform.transformValue,
+    trust
+  );
+
   return {
     id: product.id,
     display_name: product.display_name,
@@ -27,8 +48,8 @@ export const simplifyProduct = (
     share_url: product.share_url,
     fetch_date: new Date().toISOString(), // Fecha actual en formato ISO
     source: `https://tienda.mercadona.es/api/categories/${categoryId}/`, // URL del endpoint
-    trust: 1,
-    transforms: [],
+    trust,
+    transforms,
   };
 };
 
