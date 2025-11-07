@@ -124,7 +124,8 @@ const ProductDetail = ({ route, navigation }: ProductDetailProps) => {
                   key={index}
                   style={[
                     styles.detailValue,
-                    index < product.transforms.length - 1 && styles.transformItem,
+                    index < product.transforms.length - 1 &&
+                      styles.transformItem,
                   ]}
                 >
                   {transform.transformId}:{" "}
@@ -280,7 +281,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   transformsContainer: {
-    gap: 4,
+    marginTop: 4,
+  },
+  transformItem: {
+    marginBottom: 4,
   },
 });
 
