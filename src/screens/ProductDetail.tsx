@@ -117,18 +117,24 @@ const ProductDetail = ({ route, navigation }: ProductDetailProps) => {
 
         <View style={styles.detailSection}>
           <Text style={styles.detailLabel}>Transformaciones</Text>
-          <Text style={styles.detailValue}>
-            {product.transforms.length > 0
-              ? product.transforms
-                  .map(
-                    (t) =>
-                      `${t.transformId}: ${(t.transformValue * 100).toFixed(
-                        0
-                      )}%`
-                  )
-                  .join(", ")
-              : "Ninguna"}
-          </Text>
+          {product.transforms.length > 0 ? (
+            <View style={styles.transformsContainer}>
+              {product.transforms.map((transform, index) => (
+                <Text
+                  key={index}
+                  style={[
+                    styles.detailValue,
+                    index < product.transforms.length - 1 && styles.transformItem,
+                  ]}
+                >
+                  {transform.transformId}:{" "}
+                  {(transform.transformValue * 100).toFixed(0)}%
+                </Text>
+              ))}
+            </View>
+          ) : (
+            <Text style={styles.detailValue}>Ninguna</Text>
+          )}
         </View>
 
         <View style={styles.detailSection}>
@@ -272,6 +278,9 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: "#1a1a1a",
     lineHeight: 24,
+  },
+  transformsContainer: {
+    gap: 4,
   },
 });
 
